@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ForgeLab | Product Design & Testing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="backdrop"></div>
+    <main id="loginView" class="shell auth-shell">
+      <section class="auth-card">
+        <p class="eyebrow">WELCOME</p>
+        <h1>ForgeLab Login</h1>
+        <p class="subtitle">Enter any credentials to continue.</p>
+        <form id="loginForm" class="stack" novalidate>
+          <label>
+            Email
+            <input id="loginEmail" type="email" required placeholder="you@company.com" />
+          </label>
+          <label>
+            Password
+            <input id="loginPassword" type="password" required placeholder="********" />
+          </label>
+          <button
+            id="goHomeButton"
+            type="button"
+            class="btn-primary"
+            onclick="document.getElementById('loginView').classList.add('hidden');document.getElementById('homeView').classList.remove('hidden');"
+          >
+            Go to Home
+          </button>
+        </form>
+      </section>
+    </main>
+
+    <main id="homeView" class="shell hidden">
+      <header class="hero">
+        <p class="eyebrow">PRODUCT OPS</p>
+        <h1>ForgeLab</h1>
+        <p class="subtitle">Design deliberately. Test relentlessly.</p>
+        <div class="hero-actions">
+          <button id="lineZoneButton" type="button" class="btn-secondary">Line Zone</button>
+          <button id="imagePortalButton" type="button" class="btn-portal">
+            Image Design Portal
+          </button>
+        </div>
+      </header>
+
+      <section id="lineZonePanel" class="line-zone-panel hidden" aria-label="Line Zone">
+        <div class="cad-toolbar">
+          <div class="cad-group">
+            <button id="solidModeButton" type="button" class="cad-btn active">Solid</button>
+            <button id="surfaceModeButton" type="button" class="cad-btn">Surface</button>
+            <button id="meshModeButton" type="button" class="cad-btn">Mesh</button>
+          </div>
+          <div class="cad-group">
+            <button id="fullscreenLineButton" type="button" class="btn-secondary">Fullscreen</button>
+            <button id="clearLineButton" type="button" class="btn-danger">Clear</button>
+          </div>
+        </div>
+
+        <div class="cad-shell">
+          <aside class="cad-browser">
+            <h4>Browser</h4>
+            <ul>
+              <li>Drill Assembly</li>
+              <li>Body Shell</li>
+              <li>Chuck</li>
+              <li>Handle</li>
+              <li>Bit</li>
+            </ul>
+            <p class="draw-hint">Drag to orbit. Hold S + drag to sketch.</p>
+          </aside>
+          <div class="line-canvas-3d">
+            <canvas id="lineCanvas" class="line-canvas"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <section id="imagePortalPanel" class="image-portal-panel hidden" aria-label="Image Design Portal">
+        <p>Image Design Portal is now local. Add your image workflow here without leaving this app.</p>
+      </section>
+
+      <section class="metrics" aria-label="Testing summary">
+        <article>
+          <p>Cases</p>
+          <h2 id="casesCount">0</h2>
+        </article>
+        <article>
+          <p>Pass</p>
+          <h2 id="passCount">0</h2>
+        </article>
+        <article>
+          <p>Fail</p>
+          <h2 id="failCount">0</h2>
+        </article>
+        <article>
+          <p>Completion</p>
+          <h2 id="completionRate">0%</h2>
+        </article>
+      </section>
+
+      <section class="workspace">
+        <article class="panel">
+          <div class="panel-header">
+            <h3>Design Studio</h3>
+            <p>Capture intent before building.</p>
+          </div>
+
+          <form id="designForm" class="stack">
+            <label>
+              Problem statement
+              <textarea id="problem" rows="3" placeholder="What customer pain are we solving?"></textarea>
+            </label>
+            <button type="submit" class="btn-primary">Save Design Brief</button>
+          </form>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <h3>Testing Lab</h3>
+            <p>Define and execute test cases.</p>
+          </div>
+
+          <form id="testCaseForm" class="stack compact">
+            <div class="row">
+              <label>
+                Priority
+                <select id="testPriority">
+                  <option value="High">High</option>
+                  <option value="Medium" selected>Medium</option>
+                  <option value="Low">Low</option>
+                </select>
+              </label>
+              <label>
+                Status
+                <select id="testStatus">
+                  <option value="Not Run" selected>Not Run</option>
+                  <option value="Pass">Pass</option>
+                  <option value="Fail">Fail</option>
+                </select>
+              </label>
+            </div>
+            <button type="submit" class="btn-primary">Add Test Case</button>
+          </form>
+
+          <div class="list-header">
+            <h4>Case Queue</h4>
+            <select id="statusFilter" aria-label="Filter by status">
+              <option value="All">All statuses</option>
+              <option value="Not Run">Not Run</option>
+              <option value="Pass">Pass</option>
+              <option value="Fail">Fail</option>
+            </select>
+          </div>
+          <ul id="testCaseList" class="test-case-list" aria-live="polite"></ul>
+        </article>
+      </section>
+
+      <section class="panel" aria-label="Publish locally">
+        <div class="panel-header">
+          <h3>Publish Locally</h3>
+          <p>Run this app on your computer using a local web server.</p>
+        </div>
+        <details>
+          <summary>Show commands</summary>
+          <pre><code>cd "/Users/ivaanyadav/Documents/New project/app"
+python3 -m http.server 8000
+
+# Open in your browser:
+http://localhost:8000/index.html</code></pre>
+        </details>
+      </section>
+    </main>
+
+    <template id="testCaseTemplate">
+      <li class="test-case">
+        <div class="test-top">
+          <h5></h5>
+          <span class="chip"></span>
+        </div>
+        <div class="actions">
+          <select class="status-editor" aria-label="Update case status">
+            <option value="Not Run">Not Run</option>
+            <option value="Pass">Pass</option>
+            <option value="Fail">Fail</option>
+          </select>
+          <button class="btn-danger" type="button">Delete</button>
+        </div>
+      </li>
+    </template>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
